@@ -359,3 +359,47 @@ function iniciarAcessibilidade() {
         );
     }
 }
+
+
+/* ==========================================================================
+   MENU "INDICADORES" DO CABEÇALHO
+   Abre e fecha com clique (funciona no celular, sem depender do mouse).
+   Fica neste arquivo porque ele já é carregado em todas as páginas, e
+   scripts dentro de components/header.html não são executados.
+   ========================================================================== */
+(function () {
+    function fecharMenus(exceto) {
+        document.querySelectorAll(".dropdown.aberto").forEach(function (menu) {
+            if (menu === exceto) return;
+            menu.classList.remove("aberto");
+            var botao = menu.querySelector(".dropdown-toggle");
+            if (botao) botao.setAttribute("aria-expanded", "false");
+        });
+    }
+
+    document.addEventListener("click", function (evento) {
+        var botao = evento.target.closest(".dropdown-toggle");
+
+        if (botao) {
+            var menu = botao.closest(".dropdown");
+            var abrir = !menu.classList.contains("aberto");
+            fecharMenus(menu);
+            menu.classList.toggle("aberto", abrir);
+            botao.setAttribute("aria-expanded", abrir ? "true" : "false");
+            return;
+        }
+
+        // Clique fora do menu fecha
+        if (!evento.target.closest(".dropdown")) fecharMenus();
+    });
+
+    // Tecla Esc fecha e devolve o foco ao botão
+    document.addEventListener("keydown", function (evento) {
+        if (evento.key !== "Escape") return;
+        var aberto = document.querySelector(".dropdown.aberto");
+        if (!aberto) return;
+        fecharMenus();
+        var botao = aberto.querySelector(".dropdown-toggle");
+        if (botao) botao.focus();
+    });
+})();
