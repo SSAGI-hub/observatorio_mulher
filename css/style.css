@@ -4871,3 +4871,116 @@ body.hide-images section:not(.accessibility-body-bar) img {
         height: 242px;
     }
 }
+
+
+/* Ficha da iniciativa: "O que é?" e "Destaques" ocupam a largura toda
+   (a classe full-width já estava no HTML, mas não tinha regra no CSS) */
+.modal-body-grid .full-width {
+    grid-column: 1 / -1;
+}
+
+/* ==========================================================================
+   INICIATIVAS: FICHA (MODAL) NO CELULAR
+   A regra mobile [class*="icon"] força 20px nas caixas dos ícones, mas as
+   imagens continuavam grandes e passavam por cima dos textos. Aqui os
+   ícones ganham tamanho fixo e o texto tem espaço próprio.
+   ========================================================================== */
+@media (max-width: 768px) {
+    .modal-card {
+        width: 100%;
+        max-height: 92vh;
+        padding: 22px 16px 20px;
+        border-radius: 22px;
+    }
+
+    .modal-card .modal-close-btn {
+        top: 12px;
+        right: 12px;
+    }
+
+    /* Cabeçalho: ícone do eixo, título e eixo sem sobreposição */
+    .modal-card .modal-header {
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 18px;
+        padding-right: 40px; /* espaço do botão fechar */
+    }
+
+    .modal-card .modal-header-icon {
+        flex: 0 0 44px;
+        width: 44px !important;
+        max-width: 44px !important;
+        height: 44px !important;
+        max-height: 44px !important;
+    }
+
+    .modal-card .modal-header-icon img,
+    .modal-card .modal-header-icon svg {
+        width: 26px !important;
+        max-width: 26px !important;
+        height: 26px !important;
+        max-height: 26px !important;
+        object-fit: contain;
+    }
+
+    .modal-card .modal-header-text {
+        min-width: 0;
+    }
+
+    .modal-card .modal-header-text h2 {
+        font-size: 21px;
+        line-height: 1.2;
+        overflow-wrap: break-word;
+    }
+
+    .modal-card .modal-header-text span {
+        display: block;
+        margin-top: 4px;
+        font-size: 11px;
+    }
+
+    /* Caixas de informação: ícone à esquerda, texto ao lado */
+    .modal-card .modal-body-grid {
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .modal-card .info-box {
+        gap: 12px;
+        padding: 12px 14px;
+        border-radius: 14px;
+    }
+
+    .modal-card .info-box-icon {
+        flex: 0 0 40px;
+        width: 40px !important;
+        max-width: 40px !important;
+        height: 40px !important;
+        max-height: 40px !important;
+    }
+
+    .modal-card .info-box-icon img {
+        width: 40px !important;
+        max-width: 40px !important;
+        height: 40px !important;
+        max-height: 40px !important;
+    }
+
+    .modal-card .info-box-text {
+        min-width: 0;
+    }
+
+    .modal-card .info-box-header {
+        font-size: 11px;
+    }
+
+    .modal-card .info-box-value {
+        font-size: 15px;
+        overflow-wrap: break-word;
+    }
+
+    .modal-card .btn-update {
+        width: 100%;
+        padding: 14px 20px;
+    }
+}
