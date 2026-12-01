@@ -190,8 +190,72 @@ a {
     background-color: rgb(187 34 86 / 40%);
 }
 
-.dropdown:hover .dropdown-content {
+/* O menu abre com clique (classe "aberto" colocada pelo js/acessibilidade.js) */
+.dropdown.aberto .dropdown-content {
     display: block;
+}
+
+/* Botão "Indicadores" com a mesma aparência dos links do menu */
+.dropdown-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    font: inherit;
+    color: var(--cream);
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.dropdown-toggle:hover,
+.dropdown.aberto .dropdown-toggle {
+    color: var(--orange);
+}
+
+.dropdown-toggle:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+.dropdown-seta {
+    display: inline-block;
+    font-size: 0.8em;
+    transition: transform 0.2s ease;
+}
+
+.dropdown.aberto .dropdown-seta {
+    transform: rotate(180deg);
+}
+
+/* No celular, o menu abre logo abaixo do cabeçalho, centralizado na tela,
+   para não sair pela borda quando "Indicadores" fica perto do canto. */
+@media (max-width: 768px) {
+    .dropdown-toggle {
+        padding: 4px 8px;
+        font-size: 13px;
+    }
+
+    .dropdown {
+        position: static;
+    }
+
+    .dropdown-content {
+        top: 100%;
+        left: 50%;
+        width: min(280px, calc(100vw - 30px));
+        min-width: 0;
+        border-radius: 0 0 14px 14px;
+        transform: translateX(-50%);
+    }
+
+    .dropdown-content a {
+        padding: 10px 18px !important;
+        font-size: 15px !important;
+        text-align: center;
+    }
 }
 
 .dropdown-divider {
