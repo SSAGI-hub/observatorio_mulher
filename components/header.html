@@ -10,10 +10,12 @@
         <a href="index.html">Página Inicial</a>
         <a href="niteroi-por-elas.html">Niterói por elas</a>
 
-        <!-- DROPDOWN DE INICIATIVAS -->
+        <!-- MENU DE INDICADORES: abre e fecha com clique (js/acessibilidade.js) -->
         <div class="dropdown">
-            <a href="indicadores.html" class="dropdown-link">Indicadores</a>
-            <div class="dropdown-content">
+            <button type="button" class="dropdown-toggle" aria-expanded="false" aria-controls="menu-indicadores">
+                Indicadores <span class="dropdown-seta" aria-hidden="true">▾</span>
+            </button>
+            <div class="dropdown-content" id="menu-indicadores">
                 <a href="indicadores.html">Indicadores</a>
                 <hr class="dropdown-divider">
                 <a href="saude.html">Saúde</a>
