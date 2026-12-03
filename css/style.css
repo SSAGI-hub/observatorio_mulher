@@ -1047,6 +1047,32 @@ a {
     opacity: 0.8;
 }
 
+/* "Ver ementa" dentro do card da biblioteca */
+.library-ementa {
+    margin: -12px 0 22px;
+    font-size: 14px;
+    color: var(--plum);
+}
+
+.library-ementa summary {
+    width: fit-content;
+    font-weight: 600;
+    color: var(--pink);
+    cursor: pointer;
+}
+
+.library-ementa summary:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.library-ementa p {
+    margin: 8px 0 0;
+    line-height: 1.5;
+    opacity: 0.9;
+}
+
 /* Etiquetas dos cards: esfera (clicável) e situação */
 .library-tags {
     display: flex;
