@@ -42,7 +42,7 @@
                     <!-- Busca -->
                     <div class="search-input-wrap">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-                        <input type="text" id="searchInput" placeholder="Buscar por título, número ou tema..." aria-label="Buscar na biblioteca">
+                        <input type="text" id="searchInput" placeholder="Buscar por título, número ou palavra-chave..." aria-label="Buscar na biblioteca">
                     </div>
 
                     <!-- Filtro por esfera -->
@@ -243,17 +243,16 @@
                 .then(dados => {
                     documentosGlobal = (dados.documentos || []).map(doc => ({
                         ...doc,
-                        // Texto usado na busca: título, nome popular, apelidos,
-                        // número (com e sem ponto), resumo e temas
+                        // Texto usado na busca: título, identificação,
+                        // número (com e sem ponto), resumo e ementa
                         textoBusca: normalizarTexto([
                             doc.titulo,
-                            doc.nome_popular,
-                            (doc.apelidos || []).join(" "),
+                            doc.tipo,
                             doc.identificacao,
                             doc.numero,
                             String(doc.numero || "").replace(/\./g, ""),
                             doc.resumo,
-                            (doc.temas || []).join(" ")
+                            doc.ementa
                         ].join(" "))
                     }));
 
@@ -389,12 +388,6 @@
             }
 
             // ---------- Cards ----------
-            function rotuloSituacao(situacao) {
-                if (situacao === "alterada") return "Alterada";
-                if (situacao === "revogada") return "Revogada";
-                return "";
-            }
-
             function renderizar(lista) {
                 if (lista.length === 0) {
                     grid.innerHTML = `<p class="library-empty">Nenhum documento encontrado com os filtros selecionados.</p>`;
@@ -404,26 +397,25 @@
                 const iconeLink = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>`;
 
                 grid.innerHTML = lista.map(doc => {
-                    const situacao = rotuloSituacao(doc.situacao);
                     const esferaClasse = normalizarTexto(doc.esfera);
 
-                    const textoBotao = doc.link_tipo === "oficial"
-                        ? "Ler texto oficial"
-                        : "Buscar no portal oficial";
-
-                    const dicaBotao = doc.link_tipo === "oficial"
-                        ? ""
-                        : ` title="O link abre o portal de busca, onde a norma pode ser consultada pelo número"`;
+                    // Sem resumo, a ementa ocupa o lugar dele;
+                    // com resumo, a ementa fica num "ver mais" abaixo
+                    const descricao = doc.resumo || doc.ementa || "";
+                    const ementaExtra = doc.resumo && doc.ementa ? `
+                                <details class="library-ementa">
+                                    <summary>Ver ementa</summary>
+                                    <p>${escaparHtml(doc.ementa)}</p>
+                                </details>` : "";
 
                     return `
                         <article class="library-card" data-esfera="${escaparHtml(doc.esfera)}">
                             <div class="card-library-content">
                                 <h3>${escaparHtml(doc.titulo)}</h3>
                                 <div class="card-library-meta">
-                                    <strong>Norma:</strong> ${escaparHtml(doc.identificacao)}<br>
-                                    <strong>Temas:</strong> ${escaparHtml((doc.temas || []).join(", "))}
+                                    <strong>Norma:</strong> ${escaparHtml(doc.identificacao)}
                                 </div>
-                                <div class="card-library-desc">${escaparHtml(doc.resumo)}</div>
+                                <div class="card-library-desc">${escaparHtml(descricao)}</div>${ementaExtra}
                             </div>
                             <div class="card-library-footer">
                                 <div class="library-tags">
@@ -435,11 +427,10 @@
                                         onclick="filtrarPorEsfera('${escaparHtml(doc.esfera)}')"
                                         onkeydown="if(event.key==='Enter'){filtrarPorEsfera('${escaparHtml(doc.esfera)}')}"
                                     >${escaparHtml(doc.esfera)}</span>
-                                    ${situacao ? `<span class="tag-lib tag-situacao tag-situacao-${doc.situacao}">${situacao}</span>` : ""}
                                 </div>
                                 ${doc.link ? `
-                                <a href="${escaparHtml(doc.link)}" class="btn-access" target="_blank" rel="noopener noreferrer"${dicaBotao}>
-                                    <span>${textoBotao}</span>
+                                <a href="${escaparHtml(doc.link)}" class="btn-access" target="_blank" rel="noopener noreferrer">
+                                    <span>Acessar a norma</span>
                                     ${iconeLink}
                                 </a>` : ""}
                             </div>
