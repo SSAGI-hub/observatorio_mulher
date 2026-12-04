@@ -244,15 +244,14 @@
                     documentosGlobal = (dados.documentos || []).map(doc => ({
                         ...doc,
                         // Texto usado na busca: título, identificação,
-                        // número (com e sem ponto), resumo e ementa
+                        // número (com e sem ponto) e resumo
                         textoBusca: normalizarTexto([
                             doc.titulo,
                             doc.tipo,
                             doc.identificacao,
                             doc.numero,
                             String(doc.numero || "").replace(/\./g, ""),
-                            doc.resumo,
-                            doc.ementa
+                            doc.resumo
                         ].join(" "))
                     }));
 
@@ -399,14 +398,9 @@
                 grid.innerHTML = lista.map(doc => {
                     const esferaClasse = normalizarTexto(doc.esfera);
 
-                    // Sem resumo, a ementa ocupa o lugar dele;
-                    // com resumo, a ementa fica num "ver mais" abaixo
+                    // A ementa não aparece no card. Ela só entra
+                    // quando a norma não tem resumo, para o card não ficar vazio.
                     const descricao = doc.resumo || doc.ementa || "";
-                    const ementaExtra = doc.resumo && doc.ementa ? `
-                                <details class="library-ementa">
-                                    <summary>Ver ementa</summary>
-                                    <p>${escaparHtml(doc.ementa)}</p>
-                                </details>` : "";
 
                     return `
                         <article class="library-card" data-esfera="${escaparHtml(doc.esfera)}">
@@ -415,7 +409,7 @@
                                 <div class="card-library-meta">
                                     <strong>Norma:</strong> ${escaparHtml(doc.identificacao)}
                                 </div>
-                                <div class="card-library-desc">${escaparHtml(descricao)}</div>${ementaExtra}
+                                <div class="card-library-desc">${escaparHtml(descricao)}</div>
                             </div>
                             <div class="card-library-footer">
                                 <div class="library-tags">
